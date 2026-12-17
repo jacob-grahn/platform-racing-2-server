@@ -13,11 +13,11 @@ function save_finder($player)
         // yay, record that you found it
         db_op('artifacts_found_insert', array($player->user_id));
 
-        // check if you were the very first
-        $meets_rank_req = $player->active_rank > 30;
-        $meets_age_req = time() - $player->register_time > 7776000;
+        // award bubble set if user is rank 5+ and registered 3+ days
+        $meets_rank_req = $player->active_rank > 5;
+        $meets_age_req = time() - $player->register_time > 259200;
         if ($meets_rank_req && $meets_age_req) {
-            artifact_special_check($player);
+            artifact_special_check($player); // check if you were the very first and award bubbles
         }
 
         return true;
